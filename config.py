@@ -1,0 +1,7 @@
+TEXT_FILE = 'text.txt'
+ENCODING = 'utf8'
+CHUNK_SIZE = 500
+OVERLAP = 50
+TOP_K = 5
+EMBED_MODEL_NAME = 'all-MiniLM-L6-v2'
+OPENAI_MODEL = 'gpt-3.5-turbo'
