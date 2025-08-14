@@ -21,7 +21,12 @@ def chat(messages, context=None):
         messages=messages,
         functions=function_schemas,
         function_call="auto",
-        temperature=0.2
+        temperature=config.TEMPERATURE,
+        max_tokens=config.MAX_TOKENS,
+        top_p=config.TOP_P,
+        frequency_penalty=config.FREQUENCY_PENALTY,
+        presence_penalty=config.PRESENCE_PENALTY,
+        stop=config.STOP,
     )
     message = response['choices'][0]['message']
 
@@ -30,7 +35,7 @@ def chat(messages, context=None):
         args_json = message["function_call"]["arguments"]
         args = json.loads(args_json)
         result = function_map[fn_name](**args)
-        print(f"[Function call] {fn_name}({args}) => {result}")
+        #print(f"[Function call] {fn_name}({args}) => {result}")
 
         messages.append({
             "role": "function",

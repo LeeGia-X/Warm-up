@@ -1,5 +1,6 @@
-from sentence_transformers import SentenceTransformer
 import config
+
+from sentence_transformers import SentenceTransformer
 
 class EmbeddingModel:
     def __init__(self, model_name=config.EMBED_MODEL_NAME):

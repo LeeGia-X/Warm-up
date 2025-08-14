@@ -1,9 +1,11 @@
+import config
+
 from retrieval.chunking import read_and_chunk
 from retrieval.embeddings import EmbeddingModel
 from retrieval.faiss_index import FaissIndexer
 from utils.gpt_wrapper import set_openai_api_key
 from utils.gpt_helper import chat
-import config
+
 
 def main():
     set_openai_api_key()
@@ -21,10 +23,9 @@ def main():
     print("[*] Building FAISS index...")
     indexer = FaissIndexer(embeddings)
 
-
     print("\nWelcome! How may I help you")
     print("Type 'exit' to quit.\n")
-
+    
     messages = [
         {"role": "system", "content": "You are a helpful assistant."},
     ]
